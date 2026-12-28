@@ -1,0 +1,15 @@
+# A pushed version tag carries the built files; this turns it into a release.
+name: release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: gh release create "$GITHUB_REF_NAME" files/*.apk --title "Chela ${GITHUB_REF_NAME#v}" --notes-file files/notes.md --latest
+        env:
+          GH_TOKEN: ${{ github.token }}
